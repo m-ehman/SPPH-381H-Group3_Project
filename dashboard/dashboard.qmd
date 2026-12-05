@@ -1,5 +1,6 @@
 ---
-title: "Association between Income and Depression in NHANES Adults" 
+title: "Distribution of family income-to-poverty ratio by PHQ-9 scores among US Adults for the survey 2021-2023 among adults, overall and by family income-to-poverty ratio."
+bibliography: ../references.bib
 ---
 
 ## Audience and Question
@@ -53,7 +54,7 @@ analysis_design <- update(
 analysis_df <- analysis_design$variables
 ```
 
-Data: NHANES August 2021–August 2023 (DPQ_L and DEMO_L), adults 18 and older with both a family income-to-poverty ratio and a PHQ-9 total (n = `r nrow(analysis_df)`).
+Data: NHANES August 2021–August 2023 (`DPQ_L` and `DEMO_L`; @cdc-nhanes), adults 18 and older with both a family income-to-poverty ratio and a PHQ-9 total (n = `r nrow(analysis_df)`).
 
 ## Control
 Change `selected_band` to one of the six income bands and render again. The table, figure, and interpretation update.
@@ -73,7 +74,9 @@ if (!selected_band %in% band_labels) {
 Valid values: `r paste0('"', band_labels, '"', collapse = ", ")`.
 
 ## Table
-```{r}
+```{r, message=FALSE}
+#| label: tbl-selected-band-summary
+#| tbl-cap: "Selected income band compared with all adults. N is the unweighted sample count. Percentages, means, and SDs are survey-weighted. A ratio under 1 means family income below the federal poverty guideline."
 # AI prompt: Adapt the Table 1 code from report-draft.qmd for the dashboard: show only the selected band and All adults, with a caption on which columns are weighted.
 # Verified: rows match Table 1 in report-draft.html, including after changing selected_band.
 #   Caption checked against the code: N from count() is unweighted; %, mean, and SD from svy functions are weighted.
@@ -121,13 +124,13 @@ bind_rows(
     `% of weighted sample` = sprintf("%.1f", 100 * weighted_share),
     `PHQ-9, weighted mean (SD)` = sprintf("%.1f (%.1f)", mean_phq9, sd_phq9)
   ) |>
-  kable(
-    caption = "Selected income band compared with all adults. N is the unweighted sample count. Percentages, means, and SDs are survey-weighted. A ratio under 1 means family income below the federal poverty guideline."
-  )
+  kable()
 ```
 
 ## Figure
-```{r}
+```{r, message=FALSE}
+#| label: fig-dashboard-income-phq9
+#| fig-cap: "Mean PHQ-9 total score by family income-to-poverty band among adults aged 18 and older, NHANES 2021–2023. Means are survey-weighted; n labels are unweighted sample counts. The red point marks the selected band. Adults missing an income ratio or PHQ-9 total were excluded. The y-axis starts at 0. Estimates are descriptive, not causal."
 # AI prompt: Adapt the figure from report-draft.qmd for the dashboard: highlight the selected band in red, put it in the title, and add a caption with the exclusions and the descriptive limit.
 # Verified: n labels and point heights match the figure in report-draft.html.
 #   Changing selected_band moves the red point and updates the title.
@@ -151,22 +154,15 @@ ggplot(income_band_summary, aes(x = income_band, y = mean_phq9, group = 1)) +
     title = paste("Mean PHQ-9 score, selected band:", selected_band),
     subtitle = "Adults 18 and older, NHANES 2021-2023; survey-weighted and descriptive",
     x = "Family income-to-poverty ratio (under 1 = below the poverty line)",
-    y = "Mean PHQ-9 total score (range 0-27)",
-    caption = paste0(
-      "Red point = selected band. n = unweighted sample count.\n",
-      "Adults missing the family income-to-poverty ratio or the PHQ-9 total are excluded.\n",
-      "Descriptive summary. It does not support causal claims."
-    )
+    y = "Mean PHQ-9 total score (range 0-27)"
   ) +
   theme_minimal(base_size = 12)
 ```
 
 ## Interpretation
-
-Among adults in the **`r selected_band`** band, the survey-weighted mean PHQ-9 score is **`r sprintf("%.1f", selected_row$mean_phq9)`**, compared with `r sprintf("%.1f", overall_mean)` for all adults included in the analysis. Lower income is associated with higher depression symptom scores among adults in the NHANES 2021–2023 dataset. This does not show that income causes depression symptoms.
+ Among adults in the **`r selected_band`** band, the survey-weighted mean PHQ-9 score is **`r sprintf("%.1f", selected_row$mean_phq9)`**, compared with `r sprintf("%.1f", overall_mean)` for all adults included in the analysis (@tbl-selected-band-summary). Lower income is associated with higher depression symptom scores among adults in the NHANES 2021–2023 dataset (@fig-dashboard-income-phq9). This does not show that income causes depression symptoms.
 
 ## Limitation
-
 - The results are descriptive and cross-sectional, so they cannot show cause, and they do not adjust for other factors, such as employment status, education level, or access to healthcare, that may affect both income and depression symptoms.
 - Income and PHQ-9 answers are self-reported, which may introduce social desirability and recall biases and lead to misclassification.
 - The PHQ-9 is a screening tool, not a diagnosis of depression.

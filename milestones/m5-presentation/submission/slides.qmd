@@ -1,0 +1,73 @@
+---
+title: "Family Income and Depression Symptoms among U.S. Adults, 2021–2023"
+author: "Group 3 - Red Team"
+format:
+  revealjs:
+    slide-number: true
+    embed-resources: true
+bibliography: ../../../references.bib
+---
+
+## Question And Audience
+
+**Audience:** Staff preparing an internal health-equity briefing for a municipal public health department.
+
+**Question:** How is family income-to-poverty ratio associated with depression symptom scores among adults in NHANES 2021–2023?
+
+## Data and Methods {.smaller}
+**Data**
+
+- Combined NHANES August 2021–August 2023 public-use files (@cdc-nhanes):
+  - Depression screener (`DPQ_L`)
+  - Demographics (`DEMO_L`)
+
+**Variables:**
+- Family income-to-poverty ratio: household interview
+- Depression symptoms: PHQ-9 at the Mobile Examination Center (MEC)
+
+**Analysis Method**
+- Applied the MEC weight `WTMEC2YR`, pseudo-stratum `SDMVSTRA`, and pseudo-PSU `SDMVPSU`.
+- Restricted the sample to adults age 18 or older.
+- Prorated PHQ-9 totals with one or two missing items.
+- Left totals missing when three or more items were missing or item 9 was missing.
+
+## Analyzed Dataset {.smaller}
+![](missingness-table.png){width=100%}
+- No missing ages
+- 831 missing family income-to-poverty ratio
+- 838 missing usable PHQ-9 scores
+- 4,831 of 6,337 adults had both variables
+
+**Source:** CDC/NCHS public-use NHANES files (@cdc-nhanes)
+
+## Results {.smaller}
+![](income-phq9-figure.png){width=70% fig-align="center"}
+<br>Survey-weighted mean PHQ-9 scores decrease as income band increases.
+
+**Source:** CDC/NCHS public-use NHANES files (@cdc-nhanes)
+
+## Results {.smaller}
+![](income-summary-table.png){width=70% fig-align="center"}
+<br>Mean depression symptom scores decline as family income-to-poverty ratio increases.
+
+**Source:** CDC/NCHS public-use NHANES files (@cdc-nhanes)
+
+## Interpretation
+
+- Lower income was associated with higher depression symptom scores.
+- Mean PHQ-9 scores fell from 5.6 below the poverty line to 2.9 at a ratio of 5 or higher.
+- The 2.7-point gap was small relative to the weighted standard deviation (4.7).
+- Individual scores likely overlap substantially across income bands.
+
+## Limitation
+
+- Cross-sectional data cannot establish whether income affects depression or the reverse.
+- Self-reported measures may involve recall or social-desirability bias.
+- Unmeasured factors may confound the association.
+- The PHQ-9 screens for symptoms; it does not diagnose depression.
+- Survey weights do not correct for missing data.
+
+## Next Steps
+
+- Examine potential confounders and effect modifiers to better understand the underlying mechanisms of the observed association. 
+- Further research could also involve longitudinal studies to assess changes in income and depression over time.
