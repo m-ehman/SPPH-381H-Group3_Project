@@ -1,5 +1,5 @@
 ---
-title: "Family income-to-poverty ratio and PHQ-9 scores among U.S. adults, NHANES 2021–2023"
+title: "Distribution of family income-to-poverty ratio by PHQ-9 scores among US Adults for the survey 2021-2023 among adults, overall and by family income-to-poverty ratio."
 bibliography: ../references.bib
 ---
 
