@@ -158,7 +158,7 @@ Survey-weighted mean PHQ-9 scores were lower in each higher income band, showing
 - Family income and depression assessments are self-reported, which may introduce social desirability and recall biases and potentially lead to misclassification.
 - The analysis does not account for potential confounding variables such as employment status, education level, or access to healthcare, which may influence both income and depression.
 - The PHQ-9 is a screening tool, not a diagnosis of depression, and may not capture the full spectrum of depressive disorders.
-- Adults missing a family income-to-poverty ratio or a PHQ-9 total (see the missingness table) were excluded. The survey weights do not correct for this, so the results could differ if the excluded adults differ from those we kept.
+- Adults missing a family income-to-poverty ratio or a PHQ-9 total (@tbl-missingness) were excluded. The survey weights do not correct for this, so the results could differ if the excluded adults differ from those we kept.
 
 ## Next Steps
 For the next steps, we suggest examining potential confounders and effect modifiers, such as gender, race/ethnicity, and education level, to better understand the underlying mechanisms of the observed association. Further research could also involve longitudinal studies to assess changes in income and depression over time. That extension is not part of the course project. 
