@@ -51,7 +51,7 @@ missingness <- tibble(
 kable(missingness)
 ```
 
-There was no missing in the age variable but there was 831 participants missing the family income to poverty ratio variable and 838 participants missing the DPQ9 score variable. 
+There was no missing in the age variable but there was 831 participants missing the family income to poverty ratio variable and 838 participants missing the PHQ-9 score variable. 
 
 ```{r, message=FALSE}
 analysis_design <- subset(
