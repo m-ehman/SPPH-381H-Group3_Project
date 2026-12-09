@@ -65,6 +65,7 @@ These findings suggest an association between lower family income and higher dep
 | Preliminary analysis and data preparation | [M2 analysis](milestones/m2-preliminary-analysis/submission/preliminary-analysis.qmd) |
 | Presentation supporting materials | [Presentation submission](milestones/m5-presentation/submission/) |
 | Final portfolio supporting materials | [Final portfolio submission](milestones/final-portfolio/submission/) |
+| AI-use documentation | Partially complete | Documentation and verification contributions recorded in the [final AI-use note](../milestones/final-portfolio/submission/ai-use-note.md). Remaining team contributions to be confirmed. |
 | References | [BibTeX references](references.bib) |
 | Codespace environment | [Devcontainer configuration](.devcontainer/devcontainer.json) |
 

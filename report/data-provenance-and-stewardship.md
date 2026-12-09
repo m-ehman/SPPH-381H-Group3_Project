@@ -57,9 +57,12 @@ These scoring decisions are documented in the data preparation code and the data
 
 ## Analytical Sample
 
-The analysis was restricted to adults aged 18 years and older to match the population defined in the research question.
-
-All 6,337 participants in the linked dataset met this age requirement.
+The analysis was restricted to adults aged 18 years
+and older to match the population defined in the
+research question and the eligibility criteria of
+the NHANES August 2021–August 2023 depression
+screener. All 6,337 participants in the linked
+dataset met this age requirement.
 
 | Cohort step | Unweighted sample count |
 | --- | ---: |
@@ -118,6 +121,8 @@ The following considerations apply:
 The public-use source files and derived dataset can be shared for legitimate research and educational purposes, subject to the CDC's data-use requirements. Aggregate outputs are appropriate for sharing with the intended public health audience.
 
 Findings should be interpreted as descriptive associations rather than evidence that family income causes depression.
+
+Income-group comparisons should be communicated without stigmatizing individuals or communities. National survey findings should not be interpreted as direct estimates of depression symptom scores within a specific municipality.
 
 ## Traceability
 

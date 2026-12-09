@@ -164,22 +164,26 @@ figures and presentation content.
 
 A fresh Codespace was created from the main branch on December 8, 2026. The reproduction instructions in the project README were followed without additional package installations or changes to the analysis code.
 
+Tested commit: `8d2cacb`.
+
 | Check | Result | Evidence or notes |
 | --- | --- | --- |
 | Repository opens in a fresh Codespace | Passed | Codespace initialized successfully. |
 | Required packages load | Passed | All six required R packages loaded successfully. |
-| README instructions are accurate | Passed | Environment checks and rendering commands completed successfully. |
+| README instructions are accurate | Passed | Documented environment checks and rendering commands completed successfully. |
 | Prepared dataset loads | Passed | 6,337 records with no duplicate participant identifiers. |
 | Analytical sample and missingness agree with the report | Passed | Final sample of 4,831; 831 missing income ratios and 838 missing PHQ-9 scores. |
 | Final report renders | Passed | report/report.html generated successfully. |
 | Dashboard renders | Passed | dashboard/dashboard.html generated successfully. |
 | Presentation renders | Passed | slides.html generated successfully. |
 | Figures and tables are visible and traceable to code | Previously verified | Rendered HTML outputs were visually inspected before the fresh Codespace test. |
-| Citations resolve | Previously verified | References and cross-references were checked in the rendered outputs. |
+| Citations resolve | Previously verified | References and cross-references were inspected in the rendered outputs. |
 | Data paths are portable | Passed | All three documents rendered from the repository root. |
-| AI-use documentation | Group follow-up | Final portfolio AI-use note to be confirmed. |
+| AI-use documentation | Contribution prepared | AI-use disclosure for documentation and reproducibility prepared for inclusion in the shared final portfolio AI-use note. |
 
-Quarto 1.10.19 and R 4.6.1 were used for the verification. No errors prevented successful rendering. The environment check reported optional tool availability and a Jupyter communication warning, neither of which affected the HTML outputs.
+Quarto 1.10.19 and R 4.6.1 were used for verification. No rendering failures were identified, and no code repairs were required during verification.
+
+The environment check reported optional tool availability and a Jupyter communication warning, neither of which affected the HTML outputs.
 
 The final report, dashboard and presentation were reproduced successfully from the committed prepared dataset. Regeneration of the prepared dataset from the original XPT files was not repeated during this fresh Codespace test.
 
