@@ -1,82 +1,150 @@
-# SPPH 381H — Group Project Template
 
-This is the starting point for your **team project** in **SPPH 381H: Health Data
-Science (AI and Knowledge Translation)**. One group member creates a repository
-from this template, adds teammates, and the group does all project work here.
+# Family Income and Depression Symptoms among U.S. Adults, 2021–2023
 
-This is **separate** from your personal workspace (where the weekly assignments
-live) and from the course book (read-only reference). This repository is your
-group's project.
+SPPH 381H: Health Data Science (AI and Knowledge Translation)
+Group 3 – Red Team
 
-## Getting started (Milestone 0)
+## Project Overview
 
-1. **One member:** click **Use this template → Create a new repository** on
-   GitHub. Name it for your group. Keep it **private** for now.
-2. **Add your teammates** as collaborators (Settings → Collaborators) and add
-   the teaching team as instructed on Canvas.
-3. **Everyone:** open the new repository in a **Codespace** (Code → Codespaces →
-   Create). The environment (R, Quarto, Python) sets up automatically.
-4. Complete the **M0: Group Formation** deliverables in
-   `milestones/m0-group-formation/submission/` and submit your repository link
-   on Canvas.
+This project examines the association between family income-to-poverty ratio and depression symptom scores among adults aged 18 and older using data from the National Health and Nutrition Examination Survey (NHANES), August 2021–August 2023.
 
-> Create the repository from this template — do **not** start from a blank
-> repository. Using the template gives you the milestone structure, the
-> devcontainer, and the project configuration already in place.
+## Research Question and Audience
 
-## Viewing rendered output
+**Research question:** How is family income-to-poverty ratio associated with depression symptom scores among U.S. adults aged 18 and older?
 
-<!-- 🤖 AI edit (Claude), 2026-10-06: this section, ported from the HDSx-workspace README. -->
-After you render a document (**View → Command Palette → Quarto: Render
-Document**), open the **Ports** tab (next to **Terminal**), click the globe icon
-on the **Rendered reports** row, and click the `.html` file in the list that
-opens. Keep that browser tab open and reload it after each render. Plots from
-**Run Cell** appear in a plot tab inside VS Code. If the browser tab is empty or
-shows an error, run `pkill -f http.server; python3 -m http.server 8000 --bind 127.0.0.1`
-in the terminal, leave it running, and reload the tab. Never click **Make
-Public** on this port: anyone with the link could then browse your whole
-repository.
+**Audience:** Staff in a municipal public health department who are preparing an internal briefing on health equity.
 
-## Project map
+The purpose of this project is to describe differences in depression symptom scores across income groups and communicate these findings in a way that is accessible to the intended audience.
 
-```text
-.
-├── .devcontainer/        <- Codespace setup (R + Quarto + Python); do not edit unless asked
-├── _quarto.yml           <- Quarto project configuration
-├── data/                 <- Data-access materials (see data/README.md)
-├── report/               <- Final report source + rendered output
-├── dashboard/            <- Dashboard-style KT product
-├── milestones/           <- One folder per milestone; put work in each submission/
-│   ├── m0-group-formation/
-│   ├── m1-proposal/
-│   ├── m2-preliminary-analysis/
-│   ├── m3-project-update/
-│   ├── m4-peer-review/
-│   ├── m5-presentation/  <- narrated deck, submitted with the Final Portfolio
-│   └── final-portfolio/
-└── references.bib        <- Project references (BibTeX)
+## Data and Analytical Sample
+
+We used two publicly available NHANES files from the August 2021–August 2023 survey cycle:
+
+- `DEMO_L`: Demographic data, including age, family income-to-poverty ratio and survey design variables.
+- `DPQ_L`: Depression screener data, including the nine items of the Patient Health Questionnaire (PHQ-9).
+
+The two files were linked using the participant identifier `SEQN`.
+
+The linked dataset contained 6,337 participants, all of whom met the age requirement of 18 years or older. After excluding 1,506 participants (23.8%) with missing family income-to-poverty ratios or unusable PHQ-9 scores, the final analytical sample consisted of 4,831 adults.
+
+The PHQ-9 measures depression symptom severity on a scale from 0 to 27, with higher scores indicating greater symptom severity.
+
+Family income-to-poverty ratio was divided into six categories:
+
+| Income-to-poverty ratio |
+| --- |
+| Under 1 |
+| 1 to under 2 |
+| 2 to under 3 |
+| 3 to under 4 |
+| 4 to under 5 |
+| 5 or higher |
+
+A ratio below 1 indicates family income below the federal poverty guideline. NHANES top-codes the ratio at 5, so the final category represents ratios of 5 or higher.
+
+## Analysis and Key Findings
+
+The final analysis accounts for the NHANES complex survey design using the Mobile Examination Center (MEC) examination weight (`WTMEC2YR`), masked variance pseudo-strata (`SDMVSTRA`) and masked variance pseudo-primary sampling units (`SDMVPSU`).
+
+Sample counts are unweighted, while percentages, means and standard deviations (SDs) are survey-weighted.
+
+Mean PHQ-9 scores decreased across the six income bands, from 5.6 among adults below the poverty guideline to 2.9 among adults with an income-to-poverty ratio of 5 or higher.
+
+These findings suggest an association between lower family income and higher depression symptom scores. However, the results are descriptive and do not establish causation.
+
+## Project Files
+
+| Component | Files |
+| --- | --- |
+| Final report | [Source](report/report.qmd) / [Rendered report](report/report.html) |
+| Dashboard-style knowledge translation (KT) product | [Source](dashboard/dashboard.qmd) / [Rendered dashboard](dashboard/dashboard.html) |
+| Final presentation | [Source](milestones/m5-presentation/submission/slides.qmd) / [Rendered slides](milestones/m5-presentation/submission/slides.html) |
+| Data documentation | [Data README](data/README.md) |
+| Data provenance and stewardship | [Documentation](report/data-provenance-and-stewardship.md) |
+| Reproducibility | [Reproducibility note](report/reproducibility-note.md) |
+| Preliminary analysis and data preparation | [M2 analysis](milestones/m2-preliminary-analysis/submission/preliminary-analysis.qmd) |
+| Presentation supporting materials | [Presentation submission](milestones/m5-presentation/submission/) |
+| Final portfolio supporting materials | [Final portfolio submission](milestones/final-portfolio/submission/) |
+| References | [BibTeX references](references.bib) |
+| Codespace environment | [Devcontainer configuration](.devcontainer/devcontainer.json) |
+
+The `milestones/` folder also contains the earlier project submissions, documenting the development of the project.
+
+## Reproducing the Analysis
+
+### Environment and Packages
+
+Open this repository in GitHub Codespaces using the Code menu and allow the environment setup to finish.
+
+The course devcontainer provides R, Quarto, Git and the required package setup.
+
+The analysis uses the following R packages:
+
+- `tidyverse`
+- `dplyr`
+- `haven`
+- `knitr`
+- `gt`
+- `survey`
+
+### Rendering the Project
+
+Run the following commands from the repository root.
+
+Check the Quarto environment:
+
+```bash
+quarto check
 ```
 
-## How milestones work
+Render the final report:
 
-Each `milestones/<milestone>/README.md` lists the exact files that milestone
-expects and links to its full brief in the course book. Put your work in that
-milestone's `submission/` folder using the exact filenames, then submit your
-repository link on Canvas with the latest commit hash.
+```bash
+quarto render report/report.qmd
+```
 
-The milestone schedule, point values, and full instructions live in the course
-book: <https://ehsanx.github.io/HDSx/milestones/>.
+Render the dashboard:
 
-## Working rules
+```bash
+quarto render dashboard/dashboard.qmd
+```
 
-- **Work from the repository root** so relative paths resolve.
-- **Commit required rendered outputs** (for example `report.html`) together with
-  their source. Do not add global `*.html` or `*.pdf` rules to `.gitignore`.
-- **Use relative paths only** — no machine-specific paths.
-- **Keep it reproducible:** the project should render in a fresh Codespace with
-  no manual steps. The Final Portfolio is graded against the course
-  Reproducibility Contract.
-- **Do not commit** raw restricted, private, identifiable, or culturally
-  sensitive data. See `data/README.md`.
-- **Disclose AI use:** every milestone includes an `ai-use-note.md` (a single
-  sentence if AI was not used).
+Render the presentation:
+
+```bash
+quarto render milestones/m5-presentation/submission/slides.qmd
+```
+
+The prepared dataset, `data/nhanes_merged.csv`, is included in the repository. To regenerate it from the original NHANES files, render the preliminary analysis before rendering the final report and dashboard:
+
+```bash
+quarto render milestones/m2-preliminary-analysis/submission/preliminary-analysis.qmd
+```
+
+### Viewing the Outputs
+
+The rendered HTML files are linked in the Project Files section above. They can be downloaded from GitHub and opened in a web browser or opened directly using the HTML preview in Codespaces.
+
+The dashboard is a static, code-based KT product. To compare a different income band, change the `selected_band` value in `dashboard/dashboard.qmd` to one of the six valid income categories and render the dashboard again.
+
+## Limitations
+
+- The cross-sectional study design does not establish causation.
+- Self-reported income and depression symptoms may introduce recall bias, social desirability bias and misclassification.
+- Potential confounding variables were not adjusted for.
+- The PHQ-9 is a screening tool and not a clinical diagnosis of depression.
+- Excluding participants with missing data may introduce selection bias. Survey weights do not correct for these exclusions.
+
+## Data Stewardship
+
+The project uses publicly available, de-identified NHANES survey data for educational purposes.
+
+The report, dashboard and presentation communicate aggregate findings rather than individual participant records. No attempt is made to identify participants or link them to external identifiable information.
+
+Further information on data preparation and PHQ-9 scoring is available in the [data documentation](data/README.md).
+
+## Data Source
+
+Centers for Disease Control and Prevention (CDC), National Center for Health Statistics (NCHS). National Health and Nutrition Examination Survey, August 2021–August 2023.
+
+https://wwwn.cdc.gov/nchs/nhanes/
