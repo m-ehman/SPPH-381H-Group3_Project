@@ -100,7 +100,7 @@ quarto render milestones/m5-presentation/submission/slides.qmd
 
 Expected output: `milestones/m5-presentation/submission/slides.html`.
 
-The presentation uses saved table and figure images included in its submission folder. These should be checked against the final report whenever the analysis changes.
+The presentation builds its tables and figure from the same data and survey design code as the final report, so they update with the analysis.
 
 ## Expected Analytical Results
 
@@ -127,7 +127,7 @@ These values are based on the existing project analysis and provide a reference 
 
 ## Survey Design Consistency
 
-The final report and dashboard use the following survey design variables:
+The final report, dashboard and presentation use the following survey design variables:
 
 - `WTMEC2YR`: Mobile Examination Center examination weight.
 - `SDMVSTRA`: Masked variance pseudo-stratum.
@@ -135,13 +135,13 @@ The final report and dashboard use the following survey design variables:
 
 The survey design is constructed using the linked dataset with `nest = TRUE` before restricting it to the adult complete-case analytical sample.
 
-The same survey design, eligibility criteria and income categories are used in both analytical products.
+The same survey design, eligibility criteria and income categories are used in all three products.
 
 ## Relative Paths and Traceability
 
 The project uses repository-relative paths and project-root detection rather than machine-specific file paths.
 
-The final report and dashboard use the prepared dataset in `data/nhanes_merged.csv`. References are maintained in `references.bib`.
+The final report, dashboard and presentation use the prepared dataset in `data/nhanes_merged.csv`. References are maintained in `references.bib`.
 
 The original data, data preparation code, analysis code and rendered outputs are retained in the repository so that the findings can be traced back to their sources.
 

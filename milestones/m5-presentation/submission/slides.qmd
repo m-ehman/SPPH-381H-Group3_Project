@@ -1,73 +1,266 @@
+
 ---
 title: "Family Income and Depression Symptoms among U.S. Adults, 2021–2023"
-author: "Group 3 - Red Team"
+subtitle: "For a municipal health-equity briefing"
+author: 'Group 3 (Red Team): Yoon\ Park,\ Humnah\ Rashid,\ Jade\ Lee,\ Morgan\ Ehman'
 format:
   revealjs:
     slide-number: true
     embed-resources: true
 bibliography: ../../../references.bib
+execute:
+  echo: false
+  message: false
+  warning: false
 ---
-
-## Question And Audience
-
+ 
+## Audience and Question
+ 
 **Audience:** Staff preparing an internal health-equity briefing for a municipal public health department.
-
+ 
 **Question:** How is family income-to-poverty ratio associated with depression symptom scores among adults in NHANES 2021–2023?
-
+ 
+**Why it matters:** If depression symptoms are higher at lower incomes, that is a health-equity pattern worth discussing. Our aim is to show the pattern clearly, without presenting it as a cause.
+ 
 ## Data and Methods {.smaller}
+ 
+:::: {.columns}
+::: {.column width="47%"}
 **Data**
-
+ 
 - Combined NHANES August 2021–August 2023 public-use files (@cdc-nhanes):
   - Depression screener (`DPQ_L`)
   - Demographics (`DEMO_L`)
-
+ 
 **Variables:**
+ 
 - Family income-to-poverty ratio: household interview
 - Depression symptoms: PHQ-9 at the Mobile Examination Center (MEC)
-
+:::
+ 
+::: {.column style="width: 47%; margin-left: 4%;"}
 **Analysis Method**
-- Applied the MEC weight `WTMEC2YR`, pseudo-stratum `SDMVSTRA`, and pseudo-PSU `SDMVPSU`.
+ 
+- Applied the MEC weight `WTMEC2YR`, pseudo-stratum `SDMVSTRA`, and pseudo-primary sampling unit (PSU) `SDMVPSU`.
 - Restricted the sample to adults age 18 or older.
-- Prorated PHQ-9 totals with one or two missing items.
-- Left totals missing when three or more items were missing or item 9 was missing.
-
+- Scored the PHQ-9 based on a published scoring guide [@casrai-phq9]:
+  - Prorated PHQ-9 totals with one or two missing items.
+  - Left totals missing when three or more items were missing or item 9 was missing.
+:::
+::::
+ 
 ## Analyzed Dataset {.smaller}
-![](missingness-table.png){width=100%}
+ 
+```{r}
+#| label: setup
+#| include: false
+# ---- Setup: data, survey design and analytic sample ----
+# Reused from the setup chunks in report/report.qmd (dashboard/dashboard.qmd
+#   uses the same code). Only change: the data path is relative to the project
+#   root, as in dashboard.qmd, so no git call is needed.
+library(tidyverse)
+library(knitr)
+library(survey)
+ 
+nhanes <- read_csv("data/nhanes_merged.csv", show_col_types = FALSE) |>
+  select(SEQN, RIDAGEYR, INDFMPIR, dpq_score, WTMEC2YR, SDMVSTRA, SDMVPSU)
+ 
+nhanes_design <- svydesign(
+  ids = ~SDMVPSU,
+  strata = ~SDMVSTRA,
+  weights = ~WTMEC2YR,
+  nest = TRUE,
+  data = nhanes
+)
+adult_design <- subset(nhanes_design, RIDAGEYR >= 18)
+ 
+analysis_design <- subset(
+  adult_design,
+  !is.na(INDFMPIR) & !is.na(dpq_score)
+)
+analysis_df <- analysis_design$variables
+```
+ 
+```{r}
+#| label: tbl-missingness
+#| tbl-cap: "Missingness before complete-case exclusions"
+# ---- Table 1: missingness ----
+# Reused from the tbl-missingness chunk in report/report.qmd.
+# AI prompt: R/knitr. A tibble has a character column `variable` (NHANES names
+#   RIDAGEYR, INDFMPIR, dpq_score) and an integer column `missing_n`. Label each
+#   name in plain language, keep the name in code format, and print it with
+#   kable() using the column names "Variable" and "Missing (n)".
+# Verified: missingness$missing_n is 0, 831 and 838, the same as Table 1 in
+#   report/report.html.
+missingness <- tibble(
+  variable = c(
+    "`RIDAGEYR` (age)",
+    "`INDFMPIR` (family income-to-poverty ratio)",
+    "`dpq_score` (PHQ-9 total)"
+  ),
+  missing_n = c(
+    sum(is.na(adult_design$variables$RIDAGEYR)),
+    sum(is.na(adult_design$variables$INDFMPIR)),
+    sum(is.na(adult_design$variables$dpq_score))
+  )
+)
+ 
+kable(missingness, col.names = c("Variable", "Missing (n)"), align = c("l", "r"))
+```
+ 
 - No missing ages
 - 831 missing family income-to-poverty ratio
 - 838 missing usable PHQ-9 scores
 - 4,831 of 6,337 adults had both variables
-
-**Source:** CDC/NCHS public-use NHANES files (@cdc-nhanes)
-
-## Results {.smaller}
-![](income-phq9-figure.png){width=70% fig-align="center"}
-<br>Survey-weighted mean PHQ-9 scores decrease as income band increases.
-
-**Source:** CDC/NCHS public-use NHANES files (@cdc-nhanes)
-
-## Results {.smaller}
-![](income-summary-table.png){width=70% fig-align="center"}
-<br>Mean depression symptom scores decline as family income-to-poverty ratio increases.
-
-**Source:** CDC/NCHS public-use NHANES files (@cdc-nhanes)
-
-## Interpretation
-
-- Lower income was associated with higher depression symptom scores.
-- Mean PHQ-9 scores fell from 5.6 below the poverty line to 2.9 at a ratio of 5 or higher.
-- The 2.7-point gap was small relative to the weighted standard deviation (4.7).
-- Individual scores likely overlap substantially across income bands.
-
-## Limitation
-
-- Cross-sectional data cannot establish whether income affects depression or the reverse.
-- Self-reported measures may involve recall or social-desirability bias.
-- Unmeasured factors may confound the association.
+ 
+**Source:** CDC/NCHS public-use NHANES files [-@cdc-nhanes]
+ 
+**Stewardship:** The slides show group-level, survey-weighted results only, with no individual records.
+ 
+## Results: Symptoms by Income {.smaller}
+ 
+```{r}
+#| label: band-summary
+#| include: false
+# ---- Survey-weighted summaries by income band ----
+# Reused unchanged from the first chunk under Results in report/report.qmd.
+band_breaks <- c(0, 1, 2, 3, 4, 5, Inf)
+band_labels <- c("Under 1", "1 to under 2", "2 to under 3",
+                 "3 to under 4", "4 to under 5", "5 or higher")
+ 
+analysis_df <- analysis_df |>
+  mutate(income_band = cut(INDFMPIR, breaks = band_breaks,
+                           labels = band_labels, right = FALSE))
+analysis_design <- update(
+  analysis_design,
+  income_band = cut(INDFMPIR, breaks = band_breaks,
+                    labels = band_labels, right = FALSE)
+)
+ 
+band_means <- svyby(
+  ~dpq_score, ~income_band, analysis_design, svymean, na.rm = TRUE
+) |>
+  as_tibble() |>
+  rename(mean_phq9 = dpq_score)
+band_sds <- svyby(
+  ~dpq_score, ~income_band, analysis_design, svyvar, na.rm = TRUE
+) |>
+  as_tibble() |>
+  transmute(income_band, sd_phq9 = sqrt(dpq_score))
+band_shares <- as.data.frame(prop.table(svytable(~income_band, analysis_design))) |>
+  as_tibble() |>
+  rename(weighted_share = Freq)
+band_counts <- analysis_df |>
+  count(income_band, name = "N")
+ 
+band_summary <- band_means |>
+  left_join(band_sds, by = "income_band") |>
+  left_join(band_shares, by = "income_band") |>
+  left_join(band_counts, by = "income_band")
+ 
+overall_mean <- as.numeric(coef(svymean(~dpq_score, analysis_design, na.rm = TRUE)))
+overall_sd <- sqrt(as.numeric(svyvar(~dpq_score, analysis_design, na.rm = TRUE)))
+```
+ 
+```{r}
+#| label: fig-income-phq9
+#| fig-cap: "Survey-weighted mean PHQ-9 scores were lower in each higher income band. The n labels are unweighted sample counts. Results are descriptive, not causal."
+#| fig-width: 10
+#| fig-height: 4.2
+#| fig-align: center
+# ---- Figure 1: mean PHQ-9 score by income band ----
+# Reused from the fig-income-phq9 chunk in report/report.qmd.
+# AI prompt: R/ggplot2. Enlarge the text, points and n labels of an existing
+#   line plot (mean_phq9 by the 6-level factor income_band, labels from column
+#   n) so they read at slide size, and split the long y-axis title over two lines.
+# Verified: the six points and n labels match Table 2 in report/report.html,
+#   and the text is readable on this slide after rendering.
+income_band_summary <- band_summary |>
+  transmute(income_band, n = N, mean_phq9) |>
+  filter(n >= 30)
+ 
+ggplot(income_band_summary, aes(x = income_band, y = mean_phq9, group = 1)) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 3) +
+  geom_text(aes(label = paste0("n = ", n)), vjust = -1.5, size = 5) +
+  expand_limits(y = 0) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+  labs(
+    title = "Mean PHQ-9 score by family income-to-poverty ratio",
+    subtitle = "Adults 18 and older, NHANES 2021-2023; survey-weighted and descriptive",
+    x = "Family income-to-poverty ratio (under 1 = below the poverty line)",
+    y = "Mean PHQ-9 total score\n(range 0-27)"
+  ) +
+  theme_minimal(base_size = 16)
+```
+ 
+**Source:** CDC/NCHS public-use NHANES files [-@cdc-nhanes]
+ 
+## Results: Table and Takeaway {.smaller}
+ 
+::: {style="font-size: 75%;"}
+```{r}
+#| label: tbl-income-summary
+#| tbl-cap: "Survey-weighted PHQ-9 estimates by family income-to-poverty ratio"
+# ---- Table 2: PHQ-9 by income band ----
+# Reused from the tbl-income-summary chunk in report/report.qmd.
+# AI prompt: R/knitr. Print an existing 4-column summary table with kable(),
+#   using shorter column names ("Income-to-poverty ratio", "N", "Weighted %",
+#   "Weighted mean PHQ-9 (SD)"), left-aligning the first column and
+#   right-aligning the rest.
+# Verified: all seven rows match Table 2 in report/report.html.
+result_table <- bind_rows(
+  tibble(
+    income_band = "All adults",
+    N = nrow(analysis_df),
+    weighted_share = 1,
+    mean_phq9 = overall_mean,
+    sd_phq9 = overall_sd
+  ),
+  band_summary
+) |>
+  mutate(
+    income_band = factor(income_band, levels = c("All adults", band_labels)),
+    `% of weighted sample` = sprintf("%.1f", 100 * weighted_share),
+    `PHQ-9, weighted mean (SD)` = sprintf("%.1f (%.1f)", mean_phq9, sd_phq9)
+  ) |>
+  select(income_band, N, `% of weighted sample`, `PHQ-9, weighted mean (SD)`)
+ 
+kable(
+  result_table,
+  col.names = c("Income-to-poverty ratio", "N", "Weighted %", "Weighted mean PHQ-9 (SD)"),
+  align = c("l", "r", "r", "r")
+)
+```
+ 
+Sample counts are unweighted; percentages, means and SD are weighted. SD = standard deviation.
+:::
+ 
+::: {style="margin-top: 0.8em; font-size: 115%;"}
+**Takeaway:** Lower income was associated with higher depression symptom scores (5.6 vs 2.9). The 2.7-point gap is modest next to the spread of scores (SD 4.7), so individual scores overlap a lot.
+:::
+ 
+**Source:** CDC/NCHS public-use NHANES files [-@cdc-nhanes]
+ 
+## Limitations and Next Steps {.smaller}
+ 
+:::: {.columns}
+::: {.column width="47%"}
+**Limitations**
+ 
+- Cross-sectional data cannot show whether income affects depression or the reverse.
+- Self-reported answers and unmeasured factors may bias the results.
 - The PHQ-9 screens for symptoms; it does not diagnose depression.
-- Survey weights do not correct for missing data.
-
-## Next Steps
-
-- Examine potential confounders and effect modifiers to better understand the underlying mechanisms of the observed association. 
-- Further research could also involve longitudinal studies to assess changes in income and depression over time.
+- Survey weights do not correct for the 24% of adults excluded for missing data.
+:::
+ 
+::: {.column style="width: 47%; margin-left: 4%;"}
+**Practical implication and next steps**
+ 
+- These data show a modest pattern worth discussing and investigating further, not evidence of a causal link.
+- Next: account for other factors (such as gender, race/ethnicity and education), and follow income and symptoms over time.
+:::
+::::
+ 
+::: {#refs style="font-size: 0.65em;"}
+:::
