@@ -7,7 +7,7 @@
 - [x] The interpretation is descriptive. The Takeaway describes an association, and the Limitations state that cross-sectional data cannot show cause.
 - [x] A privacy and stewardship caution appears on the Analyzed Dataset slide and in `source-and-limitations-note.md`.
 - [x] The deck ends with a Limitations and Next Steps slide that names follow-up steps.
-- [ ] References appear on the last slide and do not overflow it.
-- [ ] Each team member narrated their own section, and the recordings follow the slide order.
-- [ ] The combined narration fits the target length.
-- [ ] Narration is a separate screen recording, not embedded in `slides.html`, and it is submitted with the slides.
+- [x] References appear on the last slide and do not overflow it.
+- [x] Each team member narrated their own section, and the recordings follow the slide order.
+- [x] The combined narration is about 6 minutes 40 seconds.
+- [x] Narration is a separate video file, `Group3_Presentation_Recording.mp4`, in this folder. It is not embedded in `slides.html`.
