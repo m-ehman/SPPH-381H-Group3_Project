@@ -130,7 +130,7 @@ bind_rows(
 ## Figure
 ```{r, message=FALSE}
 #| label: fig-dashboard-income-phq9
-#| fig-cap: "Mean PHQ-9 total score by family income-to-poverty band among adults aged 18 and older, NHANES 2021–2023. Means are survey-weighted; n labels are unweighted sample counts. The red point marks the selected band. Adults missing an income ratio or PHQ-9 total were excluded. The y-axis starts at 0. Estimates are descriptive, not causal."
+#| fig-cap: "Mean PHQ-9 total score by family income-to-poverty band among adults aged 18 and older, NHANES 2021–2023. Means are survey-weighted; n labels are unweighted sample counts. The red point marks the selected band. Adults missing an income ratio or PHQ-9 total were excluded. The y-axis starts at 2 so differences between bands are easier to see. Estimates are descriptive, not causal."
 # AI prompt: Adapt the figure from report-draft.qmd for the dashboard: highlight the selected band in red, put it in the title, and add a caption with the exclusions and the descriptive limit.
 # Verified: n labels and point heights match the figure in report-draft.html.
 #   Changing selected_band moves the red point and updates the title.
@@ -148,7 +148,7 @@ ggplot(income_band_summary, aes(x = income_band, y = mean_phq9, group = 1)) +
     size = 4, colour = "#b2182b"
   ) +
   geom_text(aes(label = paste0("n = ", n)), vjust = -2, size = 3.5) +
-  expand_limits(y = 0) +
+  coord_cartesian(ylim = c(2, NA)) +  # zoom in (no data dropped), per the TA's M3 feedback
   scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
   labs(
     title = paste("Mean PHQ-9 score, selected band:", selected_band),
