@@ -7,6 +7,9 @@ format:
   revealjs:
     slide-number: true
     embed-resources: true
+    include-in-header:
+      # Make the Table 2 caption on slide 6 the same size as the other slide captions
+      text: "<style>#tbl-income-summary figcaption { font-size: 0.93em; }</style>"
 bibliography: ../../../references.bib
 execute:
   echo: false
@@ -164,7 +167,7 @@ overall_sd <- sqrt(as.numeric(svyvar(~dpq_score, analysis_design, na.rm = TRUE))
  
 ```{r}
 #| label: fig-income-phq9
-#| fig-cap: "Survey-weighted mean PHQ-9 scores were lower in each higher income band. The n labels are unweighted sample counts. Results are descriptive, not causal."
+#| fig-cap: "Survey-weighted mean PHQ-9 scores were lower in each higher income band. The n labels are unweighted sample counts. The y-axis starts at 2. Results are descriptive, not causal."
 #| fig-width: 10
 #| fig-height: 4.2
 #| fig-align: center
@@ -183,7 +186,7 @@ ggplot(income_band_summary, aes(x = income_band, y = mean_phq9, group = 1)) +
   geom_line(linewidth = 1.2) +
   geom_point(size = 3) +
   geom_text(aes(label = paste0("n = ", n)), vjust = -1.5, size = 5) +
-  expand_limits(y = 0) +
+  coord_cartesian(ylim = c(2, NA)) +  # zoom in (no data dropped), per the TA's M3 feedback
   scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
   labs(
     title = "Mean PHQ-9 score by family income-to-poverty ratio",
