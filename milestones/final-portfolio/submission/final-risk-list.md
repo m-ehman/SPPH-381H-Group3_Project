@@ -1,6 +1,6 @@
 # Final risk list
 
-[After the final fresh Codespace test, state the result here. For example: "On 2026-12-XX we opened a new Codespace on `main` (commit `xxxxxxx`) and rendered the report, dashboard and slides without errors or manual steps. No known render blocker remains." If anything failed, list it under "Rendering and reproducibility" instead.]
+On December 10, 2026, we opened a new Codespace on `main` (commit `76481f0`) and rendered the report, dashboard and slides with the README instructions, without errors or manual steps. No known render blocker remains.
 
 The remaining risks are below. Most are limits on how the results should be read, not hidden failures.
 

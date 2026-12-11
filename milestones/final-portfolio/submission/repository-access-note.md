@@ -4,8 +4,8 @@
 - **Visibility:** Public
 - **Latest submitted commit:** [short hash of the final commit, e.g. `a3f92bc`]
 - **Course staff access:** The repository is public, so course staff can open it without signing in. The instructor was also re-invited as a collaborator on [date]. Access was last checked on [date] by [name].
-- **Safe-publishing check:** Completed on [date]. The repository holds NHANES public-use files and aggregate results only. It contains no credentials, `.env` files, or personal contact details, and the report, dashboard and slides show no individual records.
-- **Rendered public links (GitHub Pages):** 
+- **Safe-publishing check:** Completed on December 10, 2026. The repository holds NHANES public-use files and aggregate results only. It contains no credentials, `.env` files, or personal contact details, and the report, dashboard and slides show no individual records.
+- **Rendered public links (GitHub Pages):** turned on and checked on December 10, 2026.
   - Report: https://m-ehman.github.io/SPPH-381H-Group3_Project/report/report.html
   - Dashboard: https://m-ehman.github.io/SPPH-381H-Group3_Project/dashboard/dashboard.html
   - Slides: https://m-ehman.github.io/SPPH-381H-Group3_Project/milestones/m5-presentation/submission/slides.html
