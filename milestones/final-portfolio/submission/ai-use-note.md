@@ -4,7 +4,7 @@ This note summarizes how we used AI across the whole project, from M0 to the fin
 
 ## How we used AI
 
-- **Tools:** GitHub Copilot in Codespaces and Claude (Anthropic). [Group to confirm: any other tools, for example in M1.]
+- **Tools:** GitHub Copilot in Codespaces, Claude (Anthropic) and ChatGPT (OpenAI). [Group to confirm: any other tools, for example in M1.]
 - **Approach:** AI drafted code and suggested wording. We ran all code ourselves in the Codespace, so every number in the report, dashboard and slides comes from code output, not from an AI answer. We checked each AI-assisted claim against the output before keeping it.
 
 ## Major uses by milestone
