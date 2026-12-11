@@ -46,7 +46,7 @@ A ratio below 1 indicates family income below the federal poverty guideline. NHA
 
 The final analysis accounts for the NHANES complex survey design using the Mobile Examination Center (MEC) examination weight (`WTMEC2YR`), masked variance pseudo-strata (`SDMVSTRA`) and masked variance pseudo-primary sampling units (`SDMVPSU`).
 
-Sample counts are unweighted, while percentages, means and standard deviations (SDs) are survey-weighted.
+Sample counts and missingness percentages are unweighted. The final descriptive means, standard deviations (SDs) and income-band percentages are survey-weighted.
 
 Mean PHQ-9 scores decreased across the six income bands, from 5.6 among adults below the poverty guideline to 2.9 among adults with an income-to-poverty ratio of 5 or higher.
 
@@ -65,7 +65,7 @@ These findings suggest an association between lower family income and higher dep
 | Preliminary analysis and data preparation | [M2 analysis](milestones/m2-preliminary-analysis/submission/preliminary-analysis.qmd) |
 | Presentation supporting materials | [Presentation submission](milestones/m5-presentation/submission/) |
 | Final portfolio supporting materials | [Final portfolio submission](milestones/final-portfolio/submission/) |
-| AI-use documentation | Included in the final portfolio supporting materials |
+| AI-use documentation | [Final AI-use note](milestones/final-portfolio/submission/ai-use-note.md) |
 | References | [BibTeX references](references.bib) |
 | Codespace environment | [Devcontainer configuration](.devcontainer/devcontainer.json) |
 

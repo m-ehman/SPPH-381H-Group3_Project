@@ -93,7 +93,7 @@ The survey design also includes `SDMVSTRA` for strata and `SDMVPSU` for clusteri
 
 The survey design was created using the linked dataset before restricting it to the eligible analytical sample through survey subsetting.
 
-Sample counts are unweighted, while percentages, means and standard deviations (SDs) are survey-weighted.
+Sample counts and missingness percentages are unweighted. The final descriptive means, standard deviations (SDs) and income-band percentages are survey-weighted.
 
 ## Data Restrictions and Privacy
 
