@@ -4,10 +4,10 @@ Items follow the course Final Portfolio Checklist and the reproducibility checkl
 
 ## Repository access
 
-- [ ] The repository link opens for course staff (public repository; see `repository-access-note.md`).
-- [ ] The latest commit is synced to GitHub.
-- [ ] The Canvas submission includes the latest commit hash.
-- [ ] `repository-access-note.md` records visibility, staff access, the date checked, the latest commit hash and the final artifact paths.
+- [x] The repository link opens for course staff (public repository; see `repository-access-note.md`).
+- [x] The latest commit is synced to GitHub.
+- [x] The Canvas submission includes the latest commit hash.
+- [x] `repository-access-note.md` records visibility, staff access, the date checked, the latest commit hash and the final artifact paths.
 - [x] The repository opens from a fresh clone or Codespace (new Codespace on `main`, commit `76481f0`, December 10, 2026).
 
 ## Project README
@@ -46,16 +46,16 @@ Items follow the course Final Portfolio Checklist and the reproducibility checkl
 
 ## AI use
 
-- [ ] `ai-use-note.md` lists major AI-assisted tasks across the project.
+- [x] `ai-use-note.md` lists major AI-assisted tasks across the project.
 - [x] Numeric outputs and citations were verified manually.
 - [x] AI-generated code was tested.
 - [x] AI-generated prose was reviewed for accuracy and tone.
 
 ## Definition of done
 
-- [ ] Final repository link submitted on Canvas.
-- [ ] Commit hash included in Canvas.
-- [ ] Final report path included in Canvas.
-- [ ] Dashboard (KT product) path included in Canvas.
-- [ ] Final portfolio checklist path included in Canvas.
-- [ ] Rendered public link included in Canvas (GitHub Pages).
+- [x] Final repository link submitted on Canvas.
+- [x] Commit hash included in Canvas.
+- [x] Final report path included in Canvas.
+- [x] Dashboard (KT product) path included in Canvas.
+- [x] Final portfolio checklist path included in Canvas.
+- [x] Rendered public link included in Canvas (GitHub Pages).
