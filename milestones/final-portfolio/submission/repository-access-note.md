@@ -2,7 +2,7 @@
 
 - **Repository URL:** https://github.com/m-ehman/SPPH-381H-Group3_Project
 - **Visibility:** Public
-- **Latest submitted commit:** `9c37e44`, the commit that contains all final project files. Only this line was changed after it, in one last commit whose hash is listed in the Canvas submission comment.
+- **Latest submitted commit:** `0f5060b`, the commit that contains all final project files. Only this line was changed after it, in one last commit whose hash is listed in the Canvas submission comment.
 - **Course staff access:** The repository is public, so course staff can open it without signing in. The instructor was also re-invited as a collaborator. Access was last checked on December 11, 2026 by Morgan Ehman.
 - **Safe-publishing check:** Completed on December 10, 2026. The repository holds NHANES public-use files and aggregate results only. It contains no credentials, `.env` files, or personal contact details, and the report, dashboard and slides show no individual records.
 - **Rendered public links (GitHub Pages):** turned on and checked on December 10, 2026.
