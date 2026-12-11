@@ -58,7 +58,7 @@ These findings suggest an association between lower family income and higher dep
 | --- | --- |
 | Final report | [Source](report/report.qmd) / [Rendered report](report/report.html) |
 | Dashboard-style knowledge translation (KT) product | [Source](dashboard/dashboard.qmd) / [Rendered dashboard](dashboard/dashboard.html) |
-| Final presentation | [Source](milestones/m5-presentation/submission/slides.qmd) / [Rendered slides](milestones/m5-presentation/submission/slides.html) |
+| Final presentation | [Source](milestones/m5-presentation/submission/slides.qmd) / [Rendered slides](milestones/m5-presentation/submission/slides.html) / [Narrated recording](milestones/m5-presentation/submission/Group3_Presentation_Recording.mp4) |
 | Data documentation | [Data README](data/README.md) |
 | Data provenance and stewardship | [Documentation](report/data-provenance-and-stewardship.md) |
 | Reproducibility | [Reproducibility note](report/reproducibility-note.md) |
