@@ -126,6 +126,12 @@ quarto render milestones/m2-preliminary-analysis/submission/preliminary-analysis
 
 The rendered HTML files are linked in the Project Files section above. They can be downloaded from GitHub and opened in a web browser or opened directly using the HTML preview in Codespaces.
 
+Rendered versions are also available online through GitHub Pages:
+
+- [Final report](https://m-ehman.github.io/SPPH-381H-Group3_Project/report/report.html)
+- [Dashboard](https://m-ehman.github.io/SPPH-381H-Group3_Project/dashboard/dashboard.html)
+- [Presentation slides](https://m-ehman.github.io/SPPH-381H-Group3_Project/milestones/m5-presentation/submission/slides.html)
+
 The dashboard is a static, code-based KT product. To compare a different income band, change the `selected_band` value in `dashboard/dashboard.qmd` to one of the six valid income categories and render the dashboard again.
 
 ## Limitations
@@ -137,6 +143,8 @@ The dashboard is a static, code-based KT product. To compare a different income 
 - Excluding participants with missing data may introduce selection bias. Survey weights do not correct for these exclusions.
 
 ## Data Stewardship
+
+This repository is public. It contains only NHANES public-use files and aggregate results.
 
 The project uses publicly available, de-identified NHANES survey data for educational purposes.
 
