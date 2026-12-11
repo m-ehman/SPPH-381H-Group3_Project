@@ -15,8 +15,9 @@
 
 ## What AI Helped With
 
-- **Slides (`slides.qmd`):** The first slide draft was written without AI. When we revised the slides, AI helped format the missingness and summary tables and resize the figure text so it reads at slide size.
+- **Slides (`slides.qmd`):** The first slide draft was written without AI. During the revision, AI checked the deck against the presentation brief and helped condense it to 7 slides. It also helped format the tables and make the figure text readable at slide size.
 - **`source-and-limitations-note.md` and `presentation-checklist.md`:** AI organized the required items from the M5 brief into note and checklist sentences, based on the final slides and report.
+- **`peer-feedback-received.md`:** AI organized the notes from our instructor meeting into a short summary of what we changed and kept.
 
 ## What We Changed
 
@@ -26,3 +27,4 @@
 
 - We checked that the values in the slide tables and figure match Table 1 and Table 2 in the final report, and that the figure text is readable at slide size after rendering.
 - We checked that the figures in `source-and-limitations-note.md` match the Analyzed Dataset slide and the final report.
+- We checked each change listed in `peer-feedback-received.md` against the instructor meeting notes and confirmed it appears in the final report and slides.
